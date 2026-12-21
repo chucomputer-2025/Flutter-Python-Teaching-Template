@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 環境變數與密鑰（不要 commit）
+.env
+
+# Flutter / Dart
+build/
+.dart_tool/
+.packages
+
+
+
+
+
+
+
+
