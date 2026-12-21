@@ -19,32 +19,37 @@
 ### 軌道一：GitHub Codespaces（雲端）
 
 1. 在自己的作業 repo 頁面點選 **Code → Codespaces → Create codespace on main**。
-2. 等待環境建立完成後，即可在瀏覽器中使用 VS Code 編輯與執行程式。
+2. 等待環境建立完成後，即可在瀏覽器中使用 VS Code 編輯與執行程式。環境設定見 `.devcontainer/devcontainer.json`（Python 3.12、自動安裝 `requirements.txt`、Python 與 Dart/Flutter 擴充套件）。
 3. 完成後記得 commit 並 push，確認 GitHub 上已更新。
 
 ### 軌道二：Windows Portable（離線／本機）
 
 1. 使用課程提供的 Windows Portable 環境，無需自行安裝即可在本機開發。
-2. 專案開啟後，先確認 Python 虛擬環境 `.venv` 已建立並啟用。
-3. 依 `requirements.txt` 安裝所需套件（離線環境請依教師提供的套件來源）。
-4. 需要離線啟動時，執行 `START_OFFLINE.bat`。
+2. 執行根目錄的 `START_OFFLINE.bat`：會建立並啟用 Python 虛擬環境 `.venv`、依 `requirements.txt` 安裝套件，並提示 Flutter 專案使用 `flutter run`。
+3. 專案開啟後，先確認 Python 虛擬環境 `.venv` 已建立並啟用。
 
 ### 共通約定
 
-- 所有文字檔案一律使用 **UTF-8** 編碼，避免中文亂碼。
-- Python 虛擬環境資料夾命名為 `.venv`，不要將 `.venv` commit 到 GitHub。
+- 所有文字檔案一律使用 **UTF-8** 編碼，避免中文亂碼（VS Code 設定見 `.vscode/settings.json`）。
+- Python 虛擬環境資料夾命名為 `.venv`，不要將 `.venv` commit 到 GitHub（已列入 `.gitignore`）。
 - Python 相依套件記錄在 `requirements.txt`，新增套件時請同步更新此檔。
 - 離線啟動腳本命名為 `START_OFFLINE.bat`（Windows）。
 
 ## 資料夾說明
 
-目前本模板 repo 僅包含下列檔案：
+本模板 repo 包含下列檔案與資料夾：
 
-| 檔案 | 說明 |
+| 路徑 | 說明 |
 | --- | --- |
 | `README.md` | 本說明文件：課程定位、環境、學生使用步驟與隱私規則。 |
+| `.devcontainer/devcontainer.json` | GitHub Codespaces 環境設定：Python 3.12 映像、建立後自動安裝 `requirements.txt`、VS Code Python 與 Dart/Flutter 擴充套件。 |
+| `.vscode/settings.json` | VS Code 工作區設定：UTF-8 編碼、Python `.venv` 解譯器路徑、editor tabSize 4。 |
+| `requirements.txt` | Python 相依套件清單；範例以標準函式庫為主，pytest 供測試。 |
+| `START_OFFLINE.bat` | Windows Portable 離線啟動腳本：建立並啟用 `.venv`、安裝 `requirements.txt`、提示 `flutter run`，含 UTF-8 編碼設定。 |
+| `.gitignore` | 忽略 `.venv`、`__pycache__`、`.env`、`build/`、`.dart_tool/` 等不應上傳的檔案。 |
+| `examples/README.md` | 範例放置方式說明：Python 與 Flutter 範例分開資料夾（`examples/python/`、`examples/flutter/`）。 |
 
-學生建立自己的作業 repo 後，請依教師公告的作業結構新增程式碼與資料夾；`.venv`、`requirements.txt` 與 `START_OFFLINE.bat` 為上述環境約定，實際建立時機與內容以課程公告為準，本模板目前未預先提供這些檔案。
+學生建立自己的作業 repo 後，請依教師公告的作業結構新增程式碼與資料夾。
 
 ## 學生使用步驟
 
